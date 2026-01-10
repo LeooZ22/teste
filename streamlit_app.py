@@ -1,6 +1,8 @@
 import streamlit as st
 
-st.title("🎈")
-st.write(
-    "Let's start building! For help and inspiration, head over to [docs.streamlit.io](https://docs.streamlit.io/)."
-)
+st.header("Sistema de adoção de animais")
+
+Nome = st.text_input("Preencha suas informações de login:", placeholder="Login")
+
+idade = st.text_input("Informe sua senha:",placeholder="Senha")
+
