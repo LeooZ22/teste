@@ -26,3 +26,4 @@ with col3:
     st.image("assets/quem_somos.jpg", use_container_width=True)
     if st.button("👥 Quem Somos", key="quem_somos", use_container_width=True):
         st.switch_page("pages/04_Quem_somos.py")
+#fim
