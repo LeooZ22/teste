@@ -102,6 +102,29 @@ if optionmenu == "Login":
         senha = st.text_input("Informe sua senha:",placeholder="Senha", type="password")
         btn_entrar = st.form_submit_button("Login",use_container_width=True)
 
+    if btn_entrar:
+            if not usuario or not senha:
+                st.error("Preencha usuário e senha.")
+            else:
+                # Busca usuário no Firestore
+                doc_ref = db.collection("usuarios").document(usuario)
+                doc = doc_ref.get()
+
+                if not doc.exists:
+                    st.error("Usuário não encontrado.")
+                else:
+                    dados = doc.to_dict()
+
+                    if dados["senha"] != senha:
+                        st.error("Senha incorreta.")
+                    else:
+                        # LOGIN OK
+                        st.session_state.logado = True
+                        st.session_state.usuario = usuario
+                        st.session_state.nome = dados["nome"]
+
+                        # Redireciona para a página inicial
+                        st.switch_page("pages/01_Pagina_inicial.py")
 
 # ================== Cadastro ==================
 if optionmenu == "Cadastro":        
