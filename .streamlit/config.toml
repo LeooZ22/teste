@@ -1,0 +1,6 @@
+[theme]
+primaryColor = "#d699e7"              # Verde (ações, botões)
+backgroundColor = "#dec3e3"           # Fundo principal
+secondaryBackgroundColor = "#cc87d5"  # Cards, sidebar
+textColor = "#000000"                 # Texto
+font = "sans serif"
