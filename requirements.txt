@@ -2,3 +2,4 @@ streamlit
 streamlit-lottie
 google-cloud-firestore
 streamlit-option-menu
+firebase-admin

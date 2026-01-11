@@ -1,11 +1,11 @@
 import streamlit as st
 
-st.set_page_config(page_title="Página Inicial", layout="wide")
+#st.set_page_config(page_title="Página Inicial", layout="wide")
 
 # Proteção (ninguém entra sem login)
-if "logado" not in st.session_state or not st.session_state.logado:
-    st.warning("Você precisa estar logado.")
-    st.switch_page("app.py")
+#if "logado" not in st.session_state or not st.session_state.logado:
+#    st.warning("Você precisa estar logado.")
+#   st.switch_page("app.py")
 
 # ================== CSS ==================
 st.markdown("""
@@ -37,13 +37,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ================== SIDEBAR ==================
-st.sidebar.title("Menu")
-st.sidebar.write(f"👋 Olá, {st.session_state.nome}")
 
-if st.sidebar.button("Logout"):
-    st.session_state.logado = False
-    st.switch_page("app.py")
 
 # ================== CONTEÚDO ==================
 st.title("🐾 Bem-vindo ao Sistema de Adoção de Animais")
@@ -52,6 +46,15 @@ st.write("Escolha uma opção abaixo para continuar:")
 col1, col2, col3 = st.columns(3)
 
 # ================== CATÁLOGO ==================
+if st.button("📋 Ver Catálogo", width="stretch"):
+    st.switch_page("pages/02_Catalogo.py")
+
+if st.button("📍 Nossa Localização", width="stretch"):
+    st.switch_page("pages/03_Localização.py")
+
+if st.button("👥 Quem Somos", width="stretch"):
+    st.switch_page("pages/04_Quem_somos.py")
+    
 with col1:
     st.markdown("<div class='card'>", unsafe_allow_html=True)
     st.image("assets/catalogo.jpg", use_container_width=True)
@@ -74,3 +77,4 @@ with col3:
     if st.button("👥 Quem Somos", use_container_width=True):
         st.switch_page("pages/04_Quem_somos.py")
     st.markdown("</div>", unsafe_allow_html=True)
+
